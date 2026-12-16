@@ -1,0 +1,7 @@
+/.env
+/.env.*
+/private/
+/.cache/
+__pycache__/
+*.py[cod]
+.DS_Store
