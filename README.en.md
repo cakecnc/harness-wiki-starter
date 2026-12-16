@@ -9,13 +9,24 @@ The wiki records **what you know and where it came from**. The harness records *
 ## 1. Set up and run the checker
 
 1. Choose **Use this template → Create a new repository** on GitHub. If you're just trying it out, choose **Code → Download ZIP** and extract it. Start with a **private** repository if you plan to add real documents.
-2. Open the copy in Codex. From the repository root, run the command below with Python 3.10 or later. The checker needs no extra packages or API keys. It does not modify files or make network requests.
+2. Use the instructions for your system to open the **repository root** (the folder containing `README.md` and `scripts/`). The checker needs Python 3.10 or newer. It doesn't edit files or make network requests, and it needs no extra packages or API keys.
+
+### macOS: Run in Terminal
+
+1. Press **Command + Space**, search for **Terminal**, and open it.
+2. Type `cd` followed by a space. Drag the extracted repository folder from Finder into the Terminal window, then press **Return**. Run `ls`; you should see `README.md` and `scripts`.
+3. Run the commands below one at a time. If Python is missing or older than 3.10, get a version compatible with your macOS from the [official macOS installers](https://www.python.org/downloads/macos/), then reopen Terminal.
 
 ```sh
+python3 --version
 python3 scripts/check_wiki.py
 ```
 
-On Windows PowerShell, use `py -3 scripts/check_wiki.py`. The starter copy should print `OK: 3 sources match the recorded fingerprints.` Codex is only needed for the chat exercises below.
+### Windows: Run in PowerShell
+
+Open PowerShell in the repository folder (or change to that folder), then run `py -3 --version` and `py -3 scripts/check_wiki.py`.
+
+The starter copy should print `OK: 3 sources match the recorded fingerprints.` Open the **same repository folder** in Codex for the next steps.
 
 ## 2. Read the sources and update what changed
 

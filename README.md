@@ -9,13 +9,24 @@
 ## 1. 설치하고 확인하기
 
 1. GitHub의 **Use this template → Create a new repository**로 사본을 만드세요. 실습만 할 때는 **Code → Download ZIP**으로 받아 압축을 풀어도 됩니다. 실제 자료용 저장소는 처음부터 **Private**으로 만드세요.
-2. 사본 폴더를 Codex에서 열고, 저장소 루트의 터미널에서 다음 명령을 실행하세요. Python 3.10 이상이면 되며 별도 패키지나 API 키는 필요 없습니다. 검사기는 파일을 수정하거나 네트워크에 접속하지 않습니다.
+2. 사용할 환경에서 아래 방법으로 **저장소 루트**(압축을 풀었을 때 `README.md`와 `scripts/`가 보이는 폴더)를 여세요. Python 3.10 이상이 필요합니다. 검사기는 파일을 수정하거나 네트워크에 접속하지 않고, 별도 패키지나 API 키도 필요 없습니다.
+
+### macOS: 터미널에서 실행
+
+1. **⌘ + Space**를 누르고 `터미널`(Terminal)을 검색해 여세요.
+2. 터미널에 `cd`와 공백을 입력한 뒤, Finder에서 압축을 푼 저장소 폴더를 터미널 창으로 끌어다 놓고 **Return**을 누르세요. `ls`를 입력했을 때 `README.md`와 `scripts`가 보이면 맞는 폴더입니다.
+3. 아래 명령을 한 줄씩 실행하세요. 첫 줄에서 Python이 없거나 3.10 미만이면 [Python.org의 macOS 설치 프로그램](https://www.python.org/downloads/macos/)에서 현재 macOS와 호환되는 버전을 설치하고 터미널을 다시 여세요.
 
 ```sh
+python3 --version
 python3 scripts/check_wiki.py
 ```
 
-Windows PowerShell에서는 `py -3 scripts/check_wiki.py`를 사용하세요. 초기 사본의 정상 출력은 `OK: 3 sources match the recorded fingerprints.`입니다. Codex는 아래 대화 실습에만 필요합니다.
+### Windows: PowerShell에서 실행
+
+저장소 폴더에서 PowerShell을 열거나 해당 폴더로 이동한 다음 `py -3 --version`과 `py -3 scripts/check_wiki.py`를 실행하세요.
+
+초기 사본의 정상 출력은 `OK: 3 sources match the recorded fingerprints.`입니다. 아래 단계부터는 **같은 저장소 폴더**를 Codex에서 여세요.
 
 ## 2. 원본을 읽고, 바뀐 부분만 반영하기
 
