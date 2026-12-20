@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PORTLINE</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#092441;--sea:#006459;--accent:#c8f45d;--line:#d7dfdf;--pad:max(6vw,(100vw - 1260px)/2);scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;color:var(--ink);font:16px/1.65 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,a,input,textarea{color:inherit;font:inherit}button,a{cursor:pointer;text-decoration:none}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #ee8341;outline-offset:5px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.18;letter-spacing:-.055em;text-wrap:balance}h2{font-size:clamp(32px,4vw,60px)}h3{font-size:clamp(22px,2vw,32px)}
+.flex,header,nav,.logo,.pill,.line,.tabs,.step,.bar{display:flex;align-items:center;gap:20px}
+header,.line,.bar,.step{justify-content:space-between}
+header{position:sticky;z-index:4;top:0;padding:0 var(--pad);min-height:78px;background:white;border-bottom:1px solid #0001}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.045em;gap:10px;line-height:1.15;max-width:42%}
+.logo svg{width:35px;flex-shrink:0}nav{gap:clamp(20px,3vw,60px);font-weight:650;font-size:15px}nav a:hover{color:var(--sea)}
+.pill{background:var(--ink);color:white;display:inline-flex;border-radius:30px;justify-content:center;min-height:43px;padding:10px 23px;font-weight:700;font-size:14px;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}.green{color:var(--ink);background:var(--accent)}.pale{background:#eff3f3;color:var(--ink)}#menu{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#03243e 12%,#06445a 57%,#15847f);color:white;min-height:clamp(540px,72svh,825px);padding:80px var(--pad) 105px;display:flex;align-items:center}
+#art,#media{position:absolute;inset:0;z-index:-2;pointer-events:none}
+#art svg{width:70%;height:100%;position:absolute;right:-3%;top:0}
+#media>*{width:100%;height:100%;object-fit:cover}
+#media:not(:empty):after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#021529e6,#041e3244)}
+.hero .copy{width:56%;text-shadow:0 2px 26px #00213244}
+.tag{font-size:12px;line-height:1.4;color:var(--sea);font-weight:800;letter-spacing:.14em;display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.tag:before{content:"";width:24px;height:2px;background:currentColor}
+.hero .tag,.dark .tag{color:var(--accent)}
+h1{font-size:clamp(48px,5.7vw,91px);font-weight:760;line-height:1.13;white-space:pre-line}
+.lead{margin:24px 0 30px;font-size:clamp(16px,1.35vw,21px);max-width:29em;opacity:.9;white-space:pre-line}
+.hero .pill{min-height:50px;padding-inline:26px;text-shadow:none}
+.bar{position:absolute;bottom:23px;left:var(--pad);right:var(--pad);border-top:1px solid #fff4;padding-top:14px;font-size:12px;letter-spacing:.09em}
+#pause{padding:5px 0 5px 10px;min-width:88px;text-align:right;color:white;letter-spacing:0}
+section:not(.hero),footer{padding:clamp(64px,8vw,124px) var(--pad)}
+#about{display:grid;grid-template-columns:1fr 1fr;gap:42px}
+#about p,.panel p,.plain{color:#526477;font-size:17px;line-height:1.85;white-space:pre-line}
+#about p{align-self:end}
+#services{background:#eef4f3}.tabs{margin:42px 0 32px;gap:0}
+.tabs button,.fold{text-align:left;flex:1;border-top:2px solid #bdcdcc;min-height:68px;font-size:19px;font-weight:750;color:#566d76}
+.tabs button[aria-selected=true],.fold[aria-expanded=true]{border-color:var(--sea);color:var(--sea)}
+.num{font:600 13px ui-monospace,monospace;margin-right:14px;color:var(--sea)}
+.panel{display:grid;grid-template-columns:1fr 1fr;background:white;align-items:stretch;border-radius:14px;overflow:hidden}
+.panel>div{padding:clamp(26px,4vw,64px);align-self:center}
+.panel p{margin:18px 0 24px}
+.panel svg{width:100%;height:100%;min-height:280px;background:#d1e8e5}
+.fold,[hidden]{display:none!important}
+.step{border-bottom:1px solid var(--line);width:100%;padding:22px 0;text-align:left;min-height:86px}
+.step:hover,.step[aria-current=true]{color:var(--sea)}
+#journey{display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+#detail{border-left:3px solid var(--sea);padding-left:20px;margin-top:32px}
+#news{background:#f6f7f7}.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.card{background:white;border-radius:14px;padding:28px;text-align:left;display:flex;flex-direction:column;gap:30px;min-height:225px;border:1px solid var(--line)}
+.card:hover{border-color:var(--sea)}.card b{font-size:21px;line-height:1.5;letter-spacing:-.03em}.card small{color:var(--sea);font-weight:700}.card span{margin-top:auto}
+.dark{background:var(--ink);color:white}.dark h2{margin-bottom:25px}footer .line{margin-top:60px;color:#bac9d4;border-top:1px solid #fff3;padding-top:20px;font-size:14px}
+#edit{position:fixed;right:20px;bottom:22px;z-index:3;box-shadow:0 5px 24px #002c4f30;background:white;border:1px solid var(--line);color:var(--ink);gap:8px}
+dialog{color:var(--ink);border:0;border-radius:18px;width:min(92vw,580px);padding:0;max-height:90svh}
+dialog::backdrop{background:#081d31a8}dialog .line{padding:20px 24px}
+dialog h2{font-size:24px}dialog .body{padding:10px 24px 26px}
+#editor[open]{display:flex;flex-direction:column}
+#editor .body{overflow:auto}
+label{display:block;margin:14px 0;font-size:14px;font-weight:700}
+input,textarea{display:block;width:100%;padding:10px;border:1px solid #bdcdcc;border-radius:7px;background:#fcfdfd;font-size:16px;font-weight:400}
+summary{cursor:pointer;font-weight:bold;padding:12px 0}details{border-top:1px solid var(--line)}textarea{resize:vertical}
+.actions{border-top:1px solid var(--line);display:flex;gap:8px;padding:14px;flex-wrap:wrap}.actions button{flex:auto;padding:10px 14px}
+#msg{font-size:14px;padding:0 20px 10px;color:var(--sea)}.hint{font-size:14px;line-height:1.6;color:#526477;margin-bottom:16px}
+@keyframes drift{to{transform:translate(9px,-6px)}}@keyframes flow{to{stroke-dashoffset:-60}}
+.ship{animation:drift 4s ease-in-out infinite alternate}.wake{animation:flow 3s linear infinite}
+.stop *{animation-play-state:paused!important}
+@media(max-width:850px){
+:root{scroll-padding-top:64px}header{min-height:64px}.logo{max-width:76%;font-size:20px}#menu{display:block;font-size:15px;font-weight:700}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;box-shadow:0 12px 22px #0002;padding:18px var(--pad) 28px;align-items:stretch}
+nav.open{display:flex;flex-direction:column;gap:0}nav a{padding:12px}
+.hero{min-height:0;padding:56px var(--pad) 0;display:block}.hero .copy{width:100%}#art{position:relative;height:clamp(295px,70vw,410px);margin:-16px -7vw 0}
+#art svg{width:100%;right:0}.hero:has(#art[hidden]){min-height:620px}
+.lead{margin:18px 0 24px}h1{font-size:clamp(40px,10vw,65px)}
+.bar{position:relative;inset:auto;margin-top:0;padding:12px 0}.hero:has(#art[hidden]) .bar{position:absolute;bottom:0;left:var(--pad);right:var(--pad)}
+#about,#journey,.articles,.panel{grid-template-columns:1fr;gap:22px}
+.tabs{display:none}.fold:not([hidden]){display:flex!important;align-items:center;width:100%;font-size:17px}.fold:after{content:"＋";margin-left:auto}.fold[aria-expanded=true]:after{content:"－"}
+#services h2{margin-bottom:32px}.panel{gap:0;margin-bottom:18px}.panel svg{min-height:0;max-height:230px}
+.card{min-height:164px;gap:16px}.articles{gap:12px}#edit{right:12px;bottom:12px;padding:9px 15px}.actions button{font-size:13px;padding:9px}
+#about p,.panel p,.plain{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body id="top">
+<header>
+<a class="logo" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#006459" d="M0 10 18 0l18 10-18 10zM0 16l15 8v12L0 28z"/><path fill="#54b9a3" d="M21 24l15-8v12L21 36z"/></svg><span data-key="brand"></span></a>
+<button id="menu" aria-controls="nav" aria-expanded="false">메뉴 ☰</button>
+<nav id="nav"><a href="#about">회사 소개</a><a href="#services">서비스</a><a href="#journey">진행 과정</a><a href="#news">소식</a><a class="pill" href="#contact">문의하기 ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="copy"><div class="tag" data-key="label"></div><h1 data-key="title"></h1><p class="lead" data-key="intro"></p><a class="pill green" href="#services">서비스 살펴보기　↓</a></div>
+<div id="art"></div><div id="media"></div>
+<div class="bar"><span data-key="brand"></span><button id="pause"></button></div>
+</section>
+<section id="about"><div><div class="tag">01　ABOUT</div><h2 data-key="about"></h2></div><p data-key="story"></p></section>
+<section id="services"><div class="tag">02　SERVICES</div><h2>주요 서비스</h2><div class="tabs" role="tablist" aria-label="서비스 선택"></div><div id="panels"></div></section>
+<section id="journey"><div><div class="tag">03　PROCESS</div><h2>진행 과정</h2><p id="detail" class="plain" aria-live="polite"></p></div><div id="steps"></div></section>
+<section id="news"><div class="tag">04　NEWS</div><h2>새로운 소식</h2><div class="articles"></div></section>
+</main>
+<footer class="dark" id="contact"><div class="tag">05　CONTACT</div><h2 data-key="contact"></h2><a class="pill green" id="mail"></a><div class="line"><span data-key="brand"></span><a href="#top">맨 위로 ↑</a></div></footer>
+<button id="edit" class="pill">✎　내 사이트 편집</button>
+<dialog id="article"><div class="line"><h2 id="headline"></h2><button aria-label="닫기" onclick="this.closest('dialog').close()">닫기 ×</button></div><div class="body plain" id="bodytext"></div></dialog>
+<dialog id="editor" aria-label="내 사이트 편집">
+<div class="line"><h2>내 사이트 편집</h2><button id="close">닫기 ×</button></div>
+<div class="body"><p class="hint">내용을 바꾸고 아래에서 저장하세요. ‘화면에 적용’만 누르면 새로고침할 때 수정 내용이 사라집니다. 입력한 자료는 이 파일 안에만 담깁니다.</p>
+<form id="fields"></form></div>
+<div class="actions"><button class="pill pale" id="apply">화면에 적용</button><button class="pill" id="save">편집본 저장</button><button class="pill green" id="publish">공개용 저장</button></div>
+<div id="msg" role="status"></div></dialog>
+<script type="application/json" id="content">
+{
+ "brand":"PORTLINE","label":"GLOBAL SUPPLY CHAIN","title":"바다를 건너,\n시장을 잇다.","intro":"제품 기획부터 현지 배송까지,\n복잡한 수출 과정을 한 팀이 함께합니다.",
+ "about":"한 제품이 고객에게 닿기까지","story":"포트라인은 제조사와 해외 유통사를 연결하는 물류 파트너입니다. 제품의 쓰임과 목적지부터 파악하고, 필요한 생산 방식과 운송 경로를 함께 설계합니다.",
+ "services":[["공급망 설계","제품과 시장에 맞는 경로","판매 일정과 예상 수량을 기준으로 생산지와 운송 수단을 비교합니다. 납기와 예산을 함께 살펴 가장 적합한 경로를 제안합니다."],["디지털 관리","진행 상황을 한눈에","발주, 생산, 선적, 도착 일정을 하나의 기록으로 연결합니다. 변동이 생기면 다음 작업에 어떤 영향이 있는지 확인할 수 있습니다."],["운송과 배송","마지막 도착지까지","출발지의 포장 규격부터 통관 서류, 현지 창고의 입고 시간까지 확인해 이동 중 발생할 수 있는 지연을 줄입니다."]],
+ "steps":[["기획","목적지와 목표 가격, 판매 시점을 기준으로 제품의 사양을 정합니다."],["소싱","생산 능력과 원재료, 검수 기준을 비교해 제조 파트너를 고릅니다."],["생산","샘플을 확인하고 생산 일정과 품질 기준에 맞춰 진행합니다."],["운송","출고일을 기준으로 해상·항공 운송과 통관 일정을 맞춥니다."],["유통","현지 창고에서 판매처까지 납품하고 다음 발주에 필요한 정보를 정리합니다."]],
+ "news":[["가이드","첫 수출 상담 준비하기","제품 종류, 수량, 배송할 도시와 도착 희망일을 준비해 주세요. 크기와 포장 방법을 알려주시면 운임 비교에 도움이 됩니다."],["인사이트","해상과 항공, 어떤 운송이 맞을까요?","물량이 많고 시간이 충분하다면 해상 운송을, 샘플이나 긴급 물량에는 항공 운송을 먼저 검토합니다."],["포장 이야기","운송 중 제품을 지키는 포장","제품 특성에 따라 습기와 충격에 대비하고 적재 방향과 취급 주의 사항을 외부에 표시합니다."]],
+ "contact":"함께할 프로젝트가 있나요?","email":"hello@example.com","media":"","editable":true
+}
+</script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const template='<!doctype html>\n'+document.documentElement.outerHTML;
+let data=JSON.parse($('#content').textContent),selected=0,step=0;
+const mobile=matchMedia('(max-width:850px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
+function el(tag,parent,text,cls){
+ const e=document.createElement(tag);
+ if(text!==undefined)e.textContent=text;
+ if(cls)e.className=cls;
+ parent.append(e);return e;
+}
+// Original vector illustrations. Only numeric layout values and palette constants enter SVG markup.
+function box(x,y,w,d,h,colors){
+ const [top,left,right]=colors;
+ return '<g transform="translate('+x+' '+y+')"><path fill="'+top+'" d="M0 0l'+w+' '+(-w*.49)+' '+d+' '+d*.49+' '+(-w)+' '+w*.49+'Z"/><path fill="'+left+'" d="M0 0l'+d+' '+d*.49+'v'+h+'l'+(-d)+' '+(-d*.49)+'Z"/><path fill="'+right+'" d="M'+d+' '+d*.49+'l'+w+' '+(-w*.49)+'v'+h+'l'+(-w)+' '+w*.49+'Z"/></g>';
+}
+const colors=[['#ff926c','#c8492e','#f56d43'],['#f6fbeb','#b9d4ce','#e0ebda'],['#6ae2c0','#268585','#37b69c'],['#ffe5a0','#ca8238','#ffb548'],['#5287a2','#143854','#235471']];
+function drawing(kind){
+ let lines='',cargo='';
+ if(kind===0){
+ for(let i=0;i<18;i++)lines+='<path d="M-10 '+(35+i*30)+'q160 -55 300 5t310 -5t300 0" fill="none" stroke="#adeada" opacity=".13"/>';
+ for(let r=3;r>=0;r--)for(let c=0;c<6;c++){
+ const levels=1+((c*3+r*2+1)%3);
+ for(let j=0;j<levels;j++)cargo+=box(160+c*67+(3-r)*33,337-c*32.83+(3-r)*16.17-j*29,64,31,27,colors[(c*2+r+j*3)%5]);
+ }
+ return '<svg aria-hidden="true" viewBox="0 0 820 580">'+lines+
+ '<g fill="none" stroke="#acf5de" opacity=".56" stroke-dasharray="5 10" stroke-width="2" class="wake"><path d="M60 100Q350 40 690 122T680 410Q340 576 90 465"/><path d="M95 551L805 201"/></g>'+
+ '<g fill="#cef67b" stroke="#acf5de" stroke-width="13" stroke-opacity=".24"><circle cx="690" cy="122" r="6"/><circle cx="680" cy="410" r="6"/><circle cx="90" cy="465" r="6"/></g>'+
+ '<g class="ship"><path fill="#001f38" opacity=".32" d="M97 428L570 191 790 167 705 285 259 520Z"/>'+
+ '<path d="M-40 449L119 375M-20 490L160 410M15 524L204 437M119 536L246 472" stroke="#8adfd8" stroke-width="5" class="wake" stroke-dasharray="43 17"/>'+
+ '<path d="M90 365L253 445 712 218 758 125 730 216 695 262 254 484 103 412Z" fill="#f06441"/>'+
+ '<path d="M86 347L252 428 707 205 758 125 734 196 697 247 252 469 98 399Z" fill="#102d4b"/>'+
+ '<path d="M86 347L252 428 252 469 98 399Z" fill="#061f39"/>'+
+ '<path d="M86 347L537 126 758 125 707 205 252 428Z" fill="#9ac9c0" stroke="#e4f9e4" stroke-width="4"/>'+
+ '<path d="M610 144L723 139 687 185" fill="none" stroke="white" stroke-width="3"/>'+cargo+
+ box(101,300,57,115,49,colors[1])+box(100,286,60,117,14,colors[4])+box(96,276,68,124,9,colors[1])+box(149,244,27,38,45,colors[1])+box(147,233,31,42,11,colors[0])+
+ '<path d="M148 271V183M124 205H172M133 192H163M673 175V114M659 132H687" stroke="white" fill="none" stroke-width="3"/><circle cx="148" cy="182" r="5" fill="#ff8356"/></g></svg>';
+ }
+ let shapes='';
+ for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+  const h=kind===1?42:kind===2?22+(c+r)*22:25+((r+c)%3)*28;
+  shapes+=box(46+(r+c)*68,188+(r-c)*33-h,64,64,h,colors[(r+2*c+kind)%5]);
+ }
+ return '<svg aria-hidden="true" viewBox="0 0 500 300"><g transform="translate(50 14)">'+shapes+'</g></svg>';
+}
+let stopped=reduced.matches;
+function motion(){
+ $('.hero').classList.toggle('stop',stopped);
+ const video=$('#media video');
+ $('#pause').hidden=!!$('#media img');
+ $('#pause').textContent=stopped?'▶  재생':'Ⅱ  일시정지';
+ if(!video)return;
+ if(stopped)video.pause();
+ else video.play().catch(()=>{if(video.isConnected){stopped=true;motion()}});
+}
+$('#pause').onclick=()=>{stopped=!stopped;motion()};
+function showService(i){
+ selected=i;
+ [...$('.tabs').children].forEach((b,k)=>{
+ const shown=i===k,fold=$('#fold'+k),panel=$('#info'+k);
+ b.setAttribute('aria-selected',shown);b.tabIndex=shown?0:-1;
+ fold.setAttribute('aria-expanded',shown);
+ panel.hidden=!shown;
+ panel.setAttribute('role',mobile.matches?'region':'tabpanel');
+ panel.setAttribute('aria-labelledby',(mobile.matches?'fold':'tab')+k);
+ });
+}
+mobile.addEventListener('change',()=>showService(selected<0?0:selected));
+function showStep(i){
+ step=i;$('#detail').textContent=data.steps[i][1];
+ [...$('#steps').children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+}
+function render(){
+ document.title=data.brand;
+ document.querySelectorAll('[data-key]').forEach(e=>e.textContent=data[e.dataset.key]);
+ $('#edit').hidden=!data.editable;
+ $('#mail').textContent=data.email+'　↗';$('#mail').href='mailto:'+data.email;
+ for(const sel of ['#media','.tabs','#panels','#steps','.articles'])$(sel).replaceChildren();
+ $('#art').hidden=!!data.media;
+ $('#art').innerHTML=data.media?'':drawing(0);
+ if(data.media){
+ const video=data.media.startsWith('data:video/');
+ const asset=el(video?'video':'img',$('#media'));
+ if(video){asset.muted=true;asset.loop=true;asset.playsInline=true;asset.autoplay=!stopped}
+ else asset.alt='';
+ asset.onerror=()=>{if(asset.isConnected){asset.remove();$('#art').hidden=false;$('#art').innerHTML=drawing(0);motion()}};
+ asset.src=data.media;
+ }
+ motion();
+ data.services.forEach(([name,title,body],i)=>{
+ const tab=el('button',$('.tabs')),fold=el('button',$('#panels'),undefined,'fold');
+ tab.id='tab'+i;fold.id='fold'+i;tab.setAttribute('role','tab');
+ for(const b of [tab,fold]){
+ b.setAttribute('aria-controls','info'+i);el('span',b,'0'+(i+1),'num');b.append(name);
+ }
+ tab.onclick=()=>showService(i);
+ fold.onclick=()=>{showService(selected===i?-1:i);if(fold.getBoundingClientRect().top<65)fold.scrollIntoView()};
+ tab.onkeydown=e=>{
+ const n=data.services.length,index={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+ if(Number.isInteger(index)){e.preventDefault();showService(index);$('#tab'+index).focus()}
+ };
+ const p=el('div',$('#panels'),undefined,'panel');p.id='info'+i;p.innerHTML=drawing(i+1);
+ const copy=el('div',p);el('h3',copy,title);el('p',copy,body);el('a',copy,'문의하기 ↗','pill').href='#contact';
+ });
+ showService(selected);
+ data.steps.forEach(([name],i)=>{
+ const b=el('button',$('#steps'),undefined,'step');el('span',b,'0'+(i+1),'num');el('b',b,name);el('span',b,'↗');
+ b.onclick=()=>showStep(i);
+ });
+ showStep(step);
+ data.news.forEach(([cat,title,body])=>{
+ const b=el('button',$('.articles'),undefined,'card');el('small',b,cat);el('b',b,title);el('span',b,'자세히 보기 ↗');
+ b.onclick=()=>{$('#headline').textContent=title;$('#bodytext').textContent=body;$('#article').showModal()};
+ });
+}
+function menu(open){
+ $('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);$('#menu').textContent=open?'닫기 ×':'메뉴 ☰';
+}
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
+$('#nav').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}});
+const editor=$('#editor'),form=$('#fields');
+let draft,loading=false;
+function group(name){
+ const d=el('details',form);el('summary',d,name);return d;
+}
+function field(parent,label,obj,key,multi=false){
+ const l=el('label',parent,label),f=el(multi?'textarea':'input',l);
+ f.required=true;f.value=obj[key];if(multi)f.rows=3;
+ if(key==='email'){f.type='email';f.pattern='[^\\s@?&#]+@[^\\s@?&#]+\\.[^\\s@?&#]+'}
+ f.oninput=()=>{obj[key]=f.value.trim();f.setCustomValidity(obj[key]?'':'내용을 입력하세요.')};
+ f.oninvalid=()=>{parent.open=true};
+}
+function message(text){$('#msg').textContent=text}
+function busy(value){loading=value;document.querySelectorAll('.actions button,#close').forEach(b=>b.disabled=value)}
+editor.oncancel=e=>{if(loading)e.preventDefault()};
+form.onsubmit=e=>e.preventDefault();
+$('#edit').onclick=()=>{
+ draft=JSON.parse(JSON.stringify(data));form.replaceChildren();message('공개용에는 편집 버튼이 없습니다. 편집본도 꼭 보관하세요.');
+ const a=group('첫 화면 · 회사 이름과 사진');a.open=true;
+ field(a,'회사 이름',draft,'brand');field(a,'작은 제목',draft,'label');field(a,'큰 제목',draft,'title',true);field(a,'소개 문구',draft,'intro',true);
+ const label=el('label',a,'배경 사진 또는 영상 (선택)'),file=el('input',label);
+ file.type='file';file.accept='image/jpeg,image/png,image/webp,video/mp4,video/webm';
+ el('p',a,'JPG · PNG · WebP · MP4 · WebM, 최대 15MB. 가로 사진이나 짧은 영상을 추천합니다.','hint');
+ const reset=el('button',a,'기본 그림으로 되돌리기','pill pale');reset.type='button';
+ reset.onclick=()=>{draft.media='';file.value='';message('화면에 적용을 눌러 기본 그림을 확인하세요.')};
+ file.onchange=()=>{
+ const f=file.files[0];if(!f)return;
+ if(!file.accept.split(',').includes(f.type)||f.size>15*1024*1024){file.value='';message('지원 형식과 15MB 제한을 확인하세요. 기존 배경은 유지됩니다.');return}
+ busy(true);reset.disabled=file.disabled=true;message('파일을 확인하고 있습니다.');
+ const reader=new FileReader();
+ function done(ok){busy(false);reset.disabled=file.disabled=false;if(ok)draft.media=reader.result;else file.value='';message(ok?'배경 준비 완료. 아래에서 적용하거나 저장하세요.':'파일을 열 수 없습니다. 기존 배경을 유지합니다.')}
+ reader.onload=()=>{
+ const preview=document.createElement(f.type.startsWith('video/')?'video':'img');
+ if(preview.tagName==='VIDEO')preview.onloadeddata=()=>done(true);else preview.onload=()=>done(true);
+ preview.onerror=()=>done(false);preview.src=reader.result;
+ };
+ reader.onerror=()=>done(false);reader.readAsDataURL(f);
+ };
+ const b=group('회사 소개와 연락처');field(b,'회사 소개 제목',draft,'about');field(b,'회사 소개 내용',draft,'story',true);field(b,'문의 제목',draft,'contact');field(b,'이메일 주소',draft,'email');
+ for(const [key,title,cols] of [['services','주요 서비스',['서비스 이름','제목','내용']],['steps','진행 과정',['단계 이름','설명']],['news','새로운 소식',['분류','제목','내용']]]){
+ const g=group(title);draft[key].forEach((row,i)=>{el('strong',g,title+' '+(i+1));cols.forEach((name,k)=>field(g,name,row,k,k===cols.length-1))});
+ }
+ editor.showModal();$('#editor .body').scrollTop=0;
+};
+$('#close').onclick=()=>editor.close();
+function apply(){
+ if(loading||!form.reportValidity())return false;
+ data=draft;render();return true;
+}
+$('#apply').onclick=()=>{if(apply())editor.close()};
+function save(editable){
+ if(!apply())return;
+ const serialized=JSON.stringify({...data,editable}).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+ const html=template.replace(/(<script type="application\/json" id="content">)[\s\S]*?(<\/script>)/,(_,open,close)=>open+serialized+close);
+ const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+ const link=el('a',document.body);link.href=url;link.download=editable?'내-홈페이지-편집본.html':'index.html';link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ message('브라우저의 다운로드 목록을 확인하세요. '+(editable?'편집본은 나중에 다시 수정할 수 있습니다.':'공개용 파일에는 편집 버튼이 보이지 않습니다.'));
+}
+$('#save').onclick=()=>save(true);$('#publish').onclick=()=>save(false);
+render();
+</script></body></html>
