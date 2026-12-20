@@ -12,4 +12,5 @@
 
 - [처음 사용하는 방법과 공개 화면 분석](examples/portline/README.md) · [실행 파일](examples/portline/index.html)
 - 2026-12-20에 오프라인 편집·저장·재열기와 화면 너비 7종을 확인했습니다. 화단 실습의 원본, 지문과 진행 상태는 그대로 유지합니다.
-- 다시 사용할 때는 실행 파일을 내려받아 편집본을 먼저 저장하세요.
+- 2026-12-20 추가 요청으로 [GitHub Pages 편집기](https://cakecnc.github.io/harness-wiki-starter/)를 열었습니다. 제목과 설명, 편집 항목의 여백을 늘리고 저장할 HTML에도 줄바꿈과 들여쓰기를 적용했습니다. 수정 후 편집본을 내 기기에 저장하세요.
+- 공개 파일은 `gh-pages` 루트의 `index.html`입니다. 예제를 수정할 때는 `main`의 `examples/portline/index.html`과 동일한지 배포 후 확인하세요.
